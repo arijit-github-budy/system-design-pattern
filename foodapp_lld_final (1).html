@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FoodApp LLD — Full & Final UML Diagram</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#6b7280;font-size:10px}
+.u{position:absolute;border:1.5px solid;border-radius:3px;font-family:'Courier New',monospace;font-size:9.5px;background:white}
+.h{padding:3px 6px;font-weight:bold;text-align:center;border-bottom:1.5px solid;font-size:10px;font-family:Arial,sans-serif;line-height:1.3}
+.st{font-style:italic;font-weight:normal;font-size:8.5px;display:block}
+.b{padding:4px 7px;line-height:1.6}
+.sp{border-top:1px dashed #bbb;margin:2px 0}
+.sv{border-color:#7c3aed}.sv .h{background:#ede9fe;border-color:#7c3aed}
+.rp{border-color:#b45309}.rp .h{background:#fef3c7;border-color:#b45309}
+.en{border-color:#047857}.en .h{background:#d1fae5;border-color:#047857}
+.if{border-color:#1d4ed8}.if .h{background:#dbeafe;border-color:#1d4ed8}
+.em{border-color:#be185d}.em .h{background:#fce7f3;border-color:#be185d}
+.or{border-color:#1f2937;border-width:2px}.or .h{background:#e5e7eb;border-color:#1f2937}
+.nw{border-color:#d97706!important;border-width:2.5px!important}
+.nw .h{background:#fef9c3!important;border-color:#d97706!important}
+.nb{background:#ef4444;color:white;font-size:7px;font-weight:bold;padding:1px 4px;border-radius:8px;margin-left:4px;font-family:Arial;vertical-align:middle}
+.fb{background:#0284c7;color:white;font-size:7px;padding:1px 3px;border-radius:4px;margin-left:3px;font-family:Arial;vertical-align:middle}
+#ctrl{position:fixed;top:10px;right:10px;z-index:9999;background:white;padding:12px 16px;border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,.3);font-family:Arial}
+</style>
+</head>
+<body>
+
+<div style="overflow:auto;width:100%;height:100vh">
+<div id="wrap" style="transform:scale(0.4);transform-origin:top left;width:2460px">
+<div style="position:relative;width:2460px;height:2600px;background:white">
+
+<!-- ==================== SVG LINES ==================== -->
+<svg style="position:absolute;top:0;left:0;width:2460px;height:2600px;pointer-events:none">
+<defs>
+  <marker id="tri" markerWidth="12" markerHeight="10" refX="1" refY="5" orient="auto">
+    <path d="M0,0 L11,5 L0,10 Z" fill="white" stroke="#555" stroke-width="1.5"/>
+  </marker>
+  <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+    <path d="M0,0 L9,4 L0,8" fill="none" stroke="#555" stroke-width="1.5"/>
+  </marker>
+  <marker id="arr2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+    <path d="M0,0 L9,4 L0,8" fill="none" stroke="#d97706" stroke-width="1.5"/>
+  </marker>
+  <marker id="dif" markerWidth="13" markerHeight="9" refX="1" refY="4.5" orient="auto">
+    <path d="M1,4.5 L7,0.5 L13,4.5 L7,8.5 Z" fill="#333" stroke="#333"/>
+  </marker>
+  <marker id="dio" markerWidth="13" markerHeight="9" refX="1" refY="4.5" orient="auto">
+    <path d="M1,4.5 L7,0.5 L13,4.5 L7,8.5 Z" fill="white" stroke="#555" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<!-- ===== FoodApp to Services (dashed dependency) ===== -->
+<line x1="1210" y1="104" x2="108" y2="167" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="312" y2="167" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="514" y2="167" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="710" y2="167" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="908" y2="167" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="1112" y2="167" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="1316" y2="167" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,3"/>
+<line x1="1210" y1="104" x2="1516" y2="167" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5,3"/>
+
+<!-- ===== Services to Repositories (dashed) ===== -->
+<line x1="108" y1="285" x2="103" y2="377" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="312" y1="285" x2="302" y2="377" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="514" y1="285" x2="500" y2="377" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="908" y1="285" x2="692" y2="377" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="1112" y1="285" x2="888" y2="377" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<line x1="1516" y1="285" x2="1090" y2="377" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<!-- ReviewService → ReviewRepository (new, gold dashed) -->
+<line x1="1918" y1="285" x2="1288" y2="377" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr2)"/>
+
+<!-- ===== User ←→ Cart (1-1 association) ===== -->
+<line x1="196" y1="570" x2="206" y2="570" stroke="#333" stroke-width="1.5"/>
+<text x="190" y="565" font-size="11" fill="#333">1</text>
+<text x="208" y="565" font-size="11" fill="#333">1</text>
+
+<!-- ===== Cart ——◆ CartItem (composition 1-*) ===== -->
+<line x1="310" y1="650" x2="265" y2="772" stroke="#333" stroke-width="1.5" marker-start="url(#dif)"/>
+<text x="280" y="720" font-size="10" fill="#333">*</text>
+
+<!-- ===== Cart ——> Restaurant (association) ===== -->
+<line x1="420" y1="590" x2="432" y2="590" stroke="#333" stroke-width="1.5"/>
+<text x="430" y="585" font-size="10" fill="#333">*</text>
+<text x="405" y="585" font-size="10" fill="#333">1</text>
+
+<!-- ===== Restaurant ——◆ Menu (composition 1-1) ===== -->
+<line x1="534" y1="660" x2="440" y2="772" stroke="#333" stroke-width="1.5" marker-start="url(#dif)"/>
+
+<!-- ===== Menu ——◆ MenuItem (composition 1-*) ===== -->
+<line x1="440" y1="858" x2="440" y2="982" stroke="#333" stroke-width="1.5" marker-start="url(#dif)"/>
+<text x="445" y="930" font-size="10" fill="#333">*</text>
+
+<!-- ===== Order → User, Restaurant (association) ===== -->
+<line x1="652" y1="570" x2="197" y2="570" stroke="#333" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="652" y1="590" x2="432" y2="610" stroke="#333" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+<!-- ===== Order —— Payment (1-1) ===== -->
+<line x1="877" y1="590" x2="887" y2="590" stroke="#333" stroke-width="1.5"/>
+<text x="866" y="585" font-size="10" fill="#333">1</text>
+<text x="888" y="585" font-size="10" fill="#333">1</text>
+
+<!-- ===== Order → DeliveryOrder/PickupOrder (inheritance) ===== -->
+<line x1="762" y1="680" x2="632" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="762" y1="680" x2="843" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+
+<!-- ===== DeliveryOrder → DeliveryPartner ===== -->
+<line x1="820" y1="840" x2="955" y2="840" stroke="#333" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+<!-- ===== INotificationChannel → Notifiers (inheritance) ===== -->
+<!-- INotificationChannel: L=1302, T=520, center = 1397,600 -->
+<line x1="1397" y1="602" x2="1420" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1397" y1="602" x2="1578" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1397" y1="602" x2="1737" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+
+<!-- ===== IPaymentStrategy → implementations (inheritance) ===== -->
+<!-- IPaymentStrategy: L=1800, T=520, center = 1895 -->
+<line x1="1895" y1="620" x2="1890" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1895" y1="620" x2="2050" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1895" y1="620" x2="2215" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1895" y1="620" x2="2378" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+
+<!-- Payment uses IPaymentStrategy (dashed) -->
+<line x1="1090" y1="560" x2="1800" y2="560" stroke="#555" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+<!-- ===== IOrderState → states (inheritance) ===== -->
+<!-- IOrderState: L=18, T=1130, center=105, bottom=1210 -->
+<line x1="105" y1="1210" x2="92" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="105" y1="1210" x2="248" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="105" y1="1210" x2="410" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="105" y1="1210" x2="578" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="105" y1="1210" x2="748" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="105" y1="1210" x2="908" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+
+<!-- ===== Order —uses→ IOrderState (dashed) ===== -->
+<line x1="762" y1="680" x2="105" y2="1130" stroke="#555" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+
+<!-- ===== ICouponStrategy → Coupons (inheritance) ===== -->
+<!-- ICouponStrategy: L=1035, T=1130, center=1128, bottom=1210 -->
+<line x1="1128" y1="1210" x2="1092" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1128" y1="1210" x2="1268" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+
+<!-- Cart uses ICouponStrategy (dashed) -->
+<line x1="313" y1="680" x2="1035" y2="1130" stroke="#555" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+<!-- ===== IOrderFactory → Factories (inheritance) ===== -->
+<!-- IOrderFactory: L=1375, T=1130, center=1468, bottom=1210 -->
+<line x1="1468" y1="1210" x2="1432" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+<line x1="1468" y1="1210" x2="1630" y2="1322" stroke="#555" stroke-width="1.5" marker-end="url(#tri)"/>
+
+<!-- OrderService uses IOrderFactory -->
+<line x1="514" y1="285" x2="1375" y2="1130" stroke="#555" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+<!-- ===== TrackingService → DeliveryPartner (dashed, new) ===== -->
+<line x1="1316" y1="285" x2="1050" y2="772" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr2)"/>
+
+<!-- Review → User, Restaurant, Order (dashed, new) -->
+<line x1="1198" y1="610" x2="197" y2="600" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="1198" y1="610" x2="637" y2="620" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>
+
+<!-- User ——◇ Address (aggregation) -->
+<line x1="107" y1="680" x2="95" y2="772" stroke="#333" stroke-width="1.5" marker-start="url(#dio)"/>
+<text x="72" y="730" font-size="10" fill="#333">*</text>
+
+<!-- InventoryService checks MenuItem (dashed) -->
+<line x1="1718" y1="285" x2="530" y2="982" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+<!-- Labels for key connections -->
+<text x="760" y="556" font-size="9" fill="#6b7280">uses</text>
+<text x="326" y="1000" font-size="9" fill="#6b7280">uses</text>
+</svg>
+
+<!-- ==================== ORCHESTRATOR ==================== -->
+<div class="u or" style="left:1060px;top:12px;width:300px">
+  <div class="h">FoodApp (Orchestrator)</div>
+  <div class="b">
+    + placeOrder() : void<br>
+    + cancelOrder(orderId : int) : void<br>
+    + trackOrder(orderId : int) : Order<br>
+    + searchRestaurants(query : String) : List&lt;Restaurant&gt;
+  </div>
+</div>
+
+<!-- ==================== SERVICES ROW ==================== -->
+<div class="u sv" style="left:15px;top:167px;width:185px">
+  <div class="h">UserService</div>
+  <div class="b">
+    + createUser(user : User) : User<br>
+    + getUser(userId : int) : User<br>
+    + updateUser(user : User) : void
+  </div>
+</div>
+
+<div class="u sv" style="left:210px;top:167px;width:198px">
+  <div class="h">RestaurantService</div>
+  <div class="b">
+    + registerRestaurant(r : Restaurant) : Restaurant<br>
+    + updateRestaurant(r : Restaurant) : void<br>
+    + getRestaurant(id : int) : Restaurant<br>
+    + searchRestaurant(query : String) : List&lt;Restaurant&gt;
+  </div>
+</div>
+
+<div class="u sv" style="left:418px;top:167px;width:185px">
+  <div class="h">OrderService</div>
+  <div class="b">
+    + createOrder(req : OrderRequest) : Order<br>
+    + cancelOrder(orderId : int) : void<br>
+    + getOrderDetails(orderId : int) : Order
+  </div>
+</div>
+
+<div class="u sv nw" style="left:613px;top:167px;width:188px">
+  <div class="h">AuthService <span class="nb">NEW</span></div>
+  <div class="b">
+    + login(email : String, pwd : String) : String<br>
+    + logout(userId : int) : void<br>
+    + validateToken(token : String) : boolean<br>
+    + generateToken(userId : int) : String
+  </div>
+</div>
+
+<div class="u sv" style="left:811px;top:167px;width:190px">
+  <div class="h">PaymentService</div>
+  <div class="b">
+    + processPayment(payment : Payment) : Payment<br>
+    + refund(paymentId : int) : void<br>
+    + getPaymentDetails(id : int) : Payment
+  </div>
+</div>
+
+<div class="u sv" style="left:1011px;top:167px;width:196px">
+  <div class="h">DeliveryService</div>
+  <div class="b">
+    + assignDeliveryPartner(order : Order) : DeliveryPartner<br>
+    + trackOrder(orderId : int) : Order<br>
+    + updateLocation(partnerId : int, loc : Location) : void
+  </div>
+</div>
+
+<div class="u sv nw" style="left:1217px;top:167px;width:190px">
+  <div class="h">TrackingService <span class="nb">NEW</span></div>
+  <div class="b">
+    + getPartnerLocation(partnerId : int) : Location<br>
+    + updateLocation(partnerId : int, loc : Location) : void<br>
+    + subscribeToUpdates(orderId : int) : LiveFeed<br>
+    + getOrderRoute(orderId : int) : Route<br>
+    <div class="sp"></div>
+    <span style="font-size:8.5px;color:#0284c7">// WebSocket / SSE for real-time tracking</span>
+  </div>
+</div>
+
+<div class="u sv" style="left:1417px;top:167px;width:192px">
+  <div class="h">NotificationService</div>
+  <div class="b">
+    + sendNotification(userId : int, msg : String) : void<br>
+    + notifyOrderStatus(orderId : int, status : OrderState) : void
+  </div>
+</div>
+
+<div class="u sv" style="left:1619px;top:167px;width:188px">
+  <div class="h">InventoryService</div>
+  <div class="b">
+    + checkStock(itemId : int) : boolean<br>
+    + reserveStock(itemId : int, qty : int) : boolean<br>
+    + releaseStock(itemId : int, qty : int) : void<br>
+    <div class="sp"></div>
+    <span style="font-size:8.5px;color:#047857">// Uses optimistic locking / DB tx</span>
+  </div>
+</div>
+
+<div class="u sv nw" style="left:1817px;top:167px;width:185px">
+  <div class="h">ReviewService <span class="nb">NEW</span></div>
+  <div class="b">
+    + addReview(review : Review) : Review<br>
+    + getRestaurantReviews(restaurantId : int) : List&lt;Review&gt;<br>
+    + getUserReviews(userId : int) : List&lt;Review&gt;
+  </div>
+</div>
+
+<div class="u sv nw" style="left:2012px;top:167px;width:190px">
+  <div class="h">SearchService <span class="nb">NEW</span></div>
+  <div class="b">
+    + search(filter : SearchFilter) : List&lt;Restaurant&gt;<br>
+    + searchMenuItems(query : String) : List&lt;MenuItem&gt;<br>
+    + getRecommendations(userId : int) : List&lt;Restaurant&gt;
+  </div>
+</div>
+
+<!-- ==================== REPOSITORIES ROW ==================== -->
+<div class="u rp" style="left:15px;top:377px;width:178px">
+  <div class="h">UserRepository</div>
+  <div class="b">
+    + save(user : User) : void<br>
+    + findById(id : int) : User<br>
+    + update(user : User) : void
+  </div>
+</div>
+
+<div class="u rp" style="left:203px;top:377px;width:197px">
+  <div class="h">RestaurantRepository</div>
+  <div class="b">
+    + save(r : Restaurant) : void<br>
+    + findById(id : int) : Restaurant<br>
+    + update(r : Restaurant) : void
+  </div>
+</div>
+
+<div class="u rp" style="left:410px;top:377px;width:178px">
+  <div class="h">OrderRepository</div>
+  <div class="b">
+    + save(order : Order) : void<br>
+    + findById(id : int) : Order<br>
+    + update(order : Order) : void
+  </div>
+</div>
+
+<div class="u rp" style="left:598px;top:377px;width:185px">
+  <div class="h">PaymentRepository</div>
+  <div class="b">
+    + save(payment : Payment) : void<br>
+    + findById(id : int) : Payment<br>
+    + update(payment : Payment) : void
+  </div>
+</div>
+
+<div class="u rp" style="left:793px;top:377px;width:185px">
+  <div class="h">DeliveryRepository</div>
+  <div class="b">
+    + save(delivery : DeliveryPartner) : void<br>
+    + findById(id : int) : DeliveryPartner<br>
+    + update(delivery : DeliveryPartner) : void
+  </div>
+</div>
+
+<div class="u rp" style="left:988px;top:377px;width:197px">
+  <div class="h">NotificationRepository</div>
+  <div class="b">
+    + save(notification : Notification) : void<br>
+    + findById(id : int) : Notification
+  </div>
+</div>
+
+<div class="u rp nw" style="left:1195px;top:377px;width:185px">
+  <div class="h">ReviewRepository <span class="nb">NEW</span></div>
+  <div class="b">
+    + save(review : Review) : void<br>
+    + findById(id : int) : Review<br>
+    + findByRestaurant(restaurantId : int) : List&lt;Review&gt;
+  </div>
+</div>
+
+<!-- ==================== ENTITIES ROW ==================== -->
+<div class="u en" style="left:15px;top:520px;width:180px">
+  <div class="h">User</div>
+  <div class="b">
+    - userId : int<br>
+    - name : String<br>
+    - email : String<br>
+    - phone : String<br>
+    <div class="sp"></div>
+    + addAddress(a : Address) : void<br>
+    + getOrders() : List&lt;Order&gt;
+  </div>
+</div>
+
+<div class="u en" style="left:205px;top:520px;width:210px">
+  <div class="h">Cart</div>
+  <div class="b">
+    - cartId : int<br>
+    - restaurant : Restaurant<br>
+    - items : List&lt;CartItem&gt;<br>
+    - coupon : Coupon<br>
+    <div class="sp"></div>
+    + addItem(item : MenuItem, qty : int) : void<br>
+    + removeItem(itemId : int) : void<br>
+    + calculateTotal() : double<br>
+    + validateCart() : boolean<br>
+    + checkSameRestaurant(item : MenuItem) : boolean
+  </div>
+</div>
+
+<div class="u en" style="left:425px;top:520px;width:210px">
+  <div class="h">Restaurant</div>
+  <div class="b">
+    - restaurantId : int<br>
+    - name : String<br>
+    - location : String<br>
+    - status : RestaurantStatus<br>
+    - cuisine : String<br>
+    - avgRating : double<br>
+    <div class="sp"></div>
+    + isOpen() : boolean<br>
+    + acceptOrder(order : Order) : void
+  </div>
+</div>
+
+<div class="u en" style="left:645px;top:520px;width:225px">
+  <div class="h">Order</div>
+  <div class="b">
+    - orderId : int<br>
+    - user : User<br>
+    - restaurant : Restaurant<br>
+    - items : List&lt;MenuItem&gt;<br>
+    - totalAmount : double<br>
+    - createdAt : Date<br>
+    - state : IOrderState<br>
+    - payment : Payment<br>
+    <div class="sp"></div>
+    + placeOrder() : void<br>
+    + cancelOrder() : void<br>
+    + changeState(state : IOrderState) : void
+  </div>
+</div>
+
+<div class="u en" style="left:880px;top:520px;width:210px">
+  <div class="h">Payment</div>
+  <div class="b">
+    - paymentId : int<br>
+    - amount : double<br>
+    - status : PaymentStatus<br>
+    - strategy : IPaymentStrategy<br>
+    <div class="sp"></div>
+    + pay() : void<br>
+    + refund() : void<br>
+    + handleFailure() : void
+  </div>
+</div>
+
+<div class="u en nw" style="left:1100px;top:520px;width:192px">
+  <div class="h">Review <span class="nb">NEW</span></div>
+  <div class="b">
+    - reviewId : int<br>
+    - user : User<br>
+    - restaurant : Restaurant<br>
+    - order : Order<br>
+    - rating : int  <span style="font-size:8.5px;color:#6b7280">// 1-5</span><br>
+    - comment : String<br>
+    - createdAt : Date
+  </div>
+</div>
+
+<div class="u if" style="left:1302px;top:520px;width:188px">
+  <div class="h"><span class="st">&laquo;interface&raquo;</span>INotificationChannel</div>
+  <div class="b">
+    + send(message : String) : void
+  </div>
+</div>
+
+<div class="u if" style="left:1800px;top:520px;width:190px">
+  <div class="h"><span class="st">&laquo;interface&raquo;</span>IPaymentStrategy</div>
+  <div class="b">
+    + pay(amount : double) : boolean
+  </div>
+</div>
+
+<!-- ==================== SUB-ENTITIES ROW ==================== -->
+<div class="u en" style="left:15px;top:772px;width:160px">
+  <div class="h">Address</div>
+  <div class="b">
+    - addressId : int<br>
+    - street : String<br>
+    - city : String<br>
+    - pincode : String<br>
+    - type : AddressType
+  </div>
+</div>
+
+<div class="u en" style="left:185px;top:772px;width:155px">
+  <div class="h">CartItem</div>
+  <div class="b">
+    - menuItem : MenuItem<br>
+    - quantity : int
+  </div>
+</div>
+
+<div class="u en" style="left:350px;top:772px;width:178px">
+  <div class="h">Menu</div>
+  <div class="b">
+    - menuId : int<br>
+    - restaurant : Restaurant<br>
+    - items : List&lt;MenuItem&gt;<br>
+    <div class="sp"></div>
+    + getAvailableItems() : List&lt;MenuItem&gt;
+  </div>
+</div>
+
+<div class="u en" style="left:538px;top:772px;width:195px">
+  <div class="h">DeliveryOrder</div>
+  <div class="b">
+    - deliveryAddress : Address<br>
+    - deliveryPartner : DeliveryPartner
+  </div>
+</div>
+
+<div class="u en" style="left:743px;top:772px;width:198px">
+  <div class="h">PickupOrder</div>
+  <div class="b">
+    - pickupTime : DateTime<br>
+    - pickupLocation : Address <span class="fb">FIXED</span>
+    <div class="sp"></div>
+    <span style="font-size:8.5px;color:#0284c7">// Was: String → Fixed to Address type</span>
+  </div>
+</div>
+
+<div class="u en" style="left:951px;top:772px;width:193px">
+  <div class="h">DeliveryPartner</div>
+  <div class="b">
+    - partnerId : int<br>
+    - name : String<br>
+    - phone : String<br>
+    - currentLocation : Location<br>
+    - available : boolean<br>
+    <div class="sp"></div>
+    + acceptDelivery(order : Order) : void<br>
+    + updateLocation(loc : Location) : void
+  </div>
+</div>
+
+<div class="u en nw" style="left:1154px;top:772px;width:182px">
+  <div class="h">SearchFilter <span class="nb">NEW</span></div>
+  <div class="b">
+    - cuisine : String<br>
+    - minRating : double<br>
+    - maxDeliveryTime : int<br>
+    - priceRange : String<br>
+    - isVeg : boolean<br>
+    - sortBy : String
+  </div>
+</div>
+
+<div class="u en" style="left:1346px;top:772px;width:143px">
+  <div class="h">SMSNotifier</div>
+  <div class="b">
+    + send(message : String) : void
+  </div>
+</div>
+
+<div class="u en" style="left:1499px;top:772px;width:148px">
+  <div class="h">EmailNotifier</div>
+  <div class="b">
+    + send(message : String) : void
+  </div>
+</div>
+
+<div class="u en" style="left:1657px;top:772px;width:140px">
+  <div class="h">PushNotifier</div>
+  <div class="b">
+    + send(message : String) : void
+  </div>
+</div>
+
+<!-- Payment Strategy Implementations -->
+<div class="u en" style="left:1810px;top:772px;width:158px">
+  <div class="h">CreditCardPayment</div>
+  <div class="b">
+    + pay(amount : double) : boolean
+  </div>
+</div>
+
+<div class="u en" style="left:1978px;top:772px;width:145px">
+  <div class="h">UPIPayment</div>
+  <div class="b">
+    + pay(amount : double) : boolean
+  </div>
+</div>
+
+<div class="u en" style="left:2133px;top:772px;width:158px">
+  <div class="h">NetBankingPayment</div>
+  <div class="b">
+    + pay(amount : double) : boolean
+  </div>
+</div>
+
+<div class="u en" style="left:2301px;top:772px;width:148px">
+  <div class="h">WalletPayment</div>
+  <div class="b">
+    + pay(amount : double) : boolean
+  </div>
+</div>
+
+<!-- ==================== SECOND SUB-ENTITY ROW ==================== -->
+<div class="u em" style="left:15px;top:980px;width:135px">
+  <div class="h">AddressType<br><span class="st">(enum)</span></div>
+  <div class="b">HOME<br>WORK<br>OTHER</div>
+</div>
+
+<div class="u en" style="left:350px;top:982px;width:178px">
+  <div class="h">MenuItem</div>
+  <div class="b">
+    - itemId : int<br>
+    - name : String<br>
+    - price : double<br>
+    - isAvailable : boolean<br>
+    <div class="sp"></div>
+    + isAvailable() : boolean
+  </div>
+</div>
+
+<!-- ==================== BOTTOM SECTION — INTERFACES & STATES ==================== -->
+
+<!-- IOrderState -->
+<div class="u if" style="left:18px;top:1140px;width:178px">
+  <div class="h"><span class="st">&laquo;interface&raquo;</span>IOrderState</div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void
+  </div>
+</div>
+
+<!-- ★ NEW: Payment Failure note on IOrderState area -->
+<div style="position:absolute;left:210px;top:1140px;width:285px;border:2px dashed #d97706;border-radius:5px;padding:8px;background:#fffbeb;font-family:Arial;font-size:9px">
+  <div style="font-weight:700;color:#d97706;margin-bottom:5px">⚡ Payment Failure Flow <span class="nb">NEW</span></div>
+  <div style="line-height:1.7;color:#374151">
+    <b>Payment FAILED →</b><br>
+    1. PaymentStatus = FAILED<br>
+    2. Order.changeState(CancelledState)<br>
+    3. InventoryService.releaseStock()<br>
+    4. NotificationService.notify(user, "Payment Failed")<br>
+    5. Offer retry → redirect to payment page<br>
+    <br>
+    <b>Retry Logic:</b> Max 3 retries, exponential backoff<br>
+    <b>Refund:</b> Auto-initiated within 24h if charged
+  </div>
+</div>
+
+<!-- ★ NEW: Concurrency / DB Transaction note -->
+<div style="position:absolute;left:505px;top:1140px;width:285px;border:2px dashed #059669;border-radius:5px;padding:8px;background:#ecfdf5;font-family:Arial;font-size:9px">
+  <div style="font-weight:700;color:#047857;margin-bottom:5px">🔒 Concurrency &amp; DB Transactions <span class="nb">NEW</span></div>
+  <div style="line-height:1.7;color:#374151">
+    <b>Atomic Order Creation (single DB tx):</b><br>
+    1. InventoryService.reserveStock()  ← with pessimistic lock<br>
+    2. OrderRepository.save(order)<br>
+    3. PaymentRepository.save(payment)<br>
+    → COMMIT or full ROLLBACK on any failure<br>
+    <br>
+    <b>Race Condition:</b> Two users → last item<br>
+    → Handled via: SELECT ... FOR UPDATE<br>
+    → ReserveStock is atomic with row-level lock
+  </div>
+</div>
+
+<!-- ★ NEW: Multi-restaurant Cart note -->
+<div style="position:absolute;left:800px;top:1140px;width:265px;border:2px dashed #7c3aed;border-radius:5px;padding:8px;background:#ede9fe;font-family:Arial;font-size:9px">
+  <div style="font-weight:700;color:#7c3aed;margin-bottom:5px">🛒 Multi-Restaurant Cart Guard <span class="nb">NEW</span></div>
+  <div style="line-height:1.7;color:#374151">
+    <b>Cart.checkSameRestaurant(item) logic:</b><br>
+    if (cart.restaurant == null) → allow<br>
+    if (item.restaurant == cart.restaurant) → allow<br>
+    else → throw MultiRestaurantException<br>
+    → UI prompt: "Clear cart and add new item?"<br>
+    → Replicate Swiggy/Zomato behaviour
+  </div>
+</div>
+
+<!-- State Classes -->
+<div class="u en" style="left:18px;top:1322px;width:148px">
+  <div class="h">PlacedState</div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void
+  </div>
+</div>
+
+<div class="u en" style="left:176px;top:1322px;width:152px">
+  <div class="h">AcceptedState</div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void
+  </div>
+</div>
+
+<div class="u en" style="left:338px;top:1322px;width:152px">
+  <div class="h">PreparingState</div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void
+  </div>
+</div>
+
+<div class="u en" style="left:500px;top:1322px;width:168px">
+  <div class="h">OutForDeliveryState</div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void
+  </div>
+</div>
+
+<div class="u en" style="left:678px;top:1322px;width:150px">
+  <div class="h">DeliveredState</div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void
+  </div>
+</div>
+
+<div class="u en nw" style="left:838px;top:1322px;width:155px">
+  <div class="h">CancelledState <span class="fb">FIXED</span></div>
+  <div class="b">
+    + confirm() : void<br>
+    + prepare() : void<br>
+    + deliver() : void<br>
+    + cancel() : void<br>
+    <div class="sp"></div>
+    <span style="font-size:8.5px;color:#0284c7">// Triggered by: manual cancel OR payment failure</span>
+  </div>
+</div>
+
+<!-- ICouponStrategy -->
+<div class="u if" style="left:1035px;top:1140px;width:188px">
+  <div class="h"><span class="st">&laquo;interface&raquo;</span>ICouponStrategy</div>
+  <div class="b">
+    + applyDiscount(amount : double) : double
+  </div>
+</div>
+
+<div class="u en" style="left:1020px;top:1322px;width:158px">
+  <div class="h">PercentageCoupon</div>
+  <div class="b">
+    - percentage : double<br>
+    <div class="sp"></div>
+    + applyDiscount(amount : double) : double
+  </div>
+</div>
+
+<div class="u en" style="left:1188px;top:1322px;width:160px">
+  <div class="h">FlatAmountCoupon</div>
+  <div class="b">
+    - amount : double<br>
+    <div class="sp"></div>
+    + applyDiscount(amount : double) : double
+  </div>
+</div>
+
+<!-- Coupon entity (links Cart.coupon to ICouponStrategy) -->
+<div class="u en nw" style="left:1020px;top:1510px;width:330px">
+  <div class="h">Coupon (Entity) <span class="nb">NEW — links Cart ↔ ICouponStrategy</span></div>
+  <div class="b">
+    - couponId : int &nbsp;&nbsp;&nbsp; - code : String &nbsp;&nbsp;&nbsp; - strategy : ICouponStrategy<br>
+    - expiryDate : Date &nbsp;&nbsp;&nbsp; - minOrderValue : double<br>
+    <div class="sp"></div>
+    + isValid() : boolean<br>
+    + apply(amount : double) : double  <span style="font-size:8px;color:#047857">// delegates to strategy</span>
+  </div>
+</div>
+
+<!-- IOrderFactory -->
+<div class="u if" style="left:1375px;top:1140px;width:188px">
+  <div class="h"><span class="st">&laquo;interface&raquo;</span>IOrderFactory</div>
+  <div class="b">
+    + createOrder(req : OrderRequest) : Order
+  </div>
+</div>
+
+<div class="u en" style="left:1360px;top:1322px;width:168px">
+  <div class="h">NormalOrderFactory</div>
+  <div class="b">
+    + createOrder(req : OrderRequest) : Order
+  </div>
+</div>
+
+<div class="u en" style="left:1538px;top:1322px;width:183px">
+  <div class="h">ScheduledOrderFactory</div>
+  <div class="b">
+    - scheduledTime : DateTime<br>
+    <div class="sp"></div>
+    + createOrder(req : OrderRequest) : Order<br>
+    <span style="font-size:8.5px;color:#047857">// Creates order with future dispatch time</span>
+  </div>
+</div>
+
+<!-- ==================== ENUMS ==================== -->
+<div class="u em" style="left:1735px;top:1140px;width:155px">
+  <div class="h">PaymentStatus<br><span class="st">(enum)</span></div>
+  <div class="b">INITIATED<br>SUCCESS<br>FAILED<br>PENDING<br>REFUNDED</div>
+</div>
+
+<div class="u em" style="left:1900px;top:1140px;width:170px">
+  <div class="h">OrderStatus<br><span class="st">(enum)</span></div>
+  <div class="b">PLACED<br>ACCEPTED<br>PREPARING<br>OUT_FOR_DELIVERY<br>DELIVERED<br>CANCELLED</div>
+</div>
+
+<div class="u em" style="left:2080px;top:1140px;width:160px">
+  <div class="h">RestaurantStatus<br><span class="st">(enum)</span></div>
+  <div class="b">OPEN<br>CLOSED<br>BUSY</div>
+</div>
+
+<!-- ==================== LEGEND ==================== -->
+<div style="position:absolute;left:2060px;top:1430px;width:240px;border:2px solid #374151;border-radius:5px;padding:10px;background:white;font-family:Arial;font-size:10px">
+  <div style="font-weight:700;font-size:11px;margin-bottom:8px;text-align:center">Legend</div>
+  <div style="margin-bottom:4px">——————&nbsp; Association</div>
+  <div style="margin-bottom:4px">- - - - - →&nbsp; Dependency / Uses</div>
+  <div style="margin-bottom:4px">————▷&nbsp; Inheritance</div>
+  <div style="margin-bottom:4px">——◆&nbsp; Composition</div>
+  <div style="margin-bottom:4px">——◇&nbsp; Aggregation</div>
+  <div style="margin-bottom:4px">1 &nbsp;&nbsp;&nbsp; One</div>
+  <div style="margin-bottom:4px">* &nbsp;&nbsp;&nbsp; Many</div>
+  <div style="margin-bottom:8px;border-top:1px solid #e5e7eb;padding-top:6px">
+    <span style="background:#fef9c3;border:2px solid #d97706;padding:1px 6px;border-radius:3px;font-size:9.5px;font-weight:600;color:#92400e">Gold border</span> = New Addition
+  </div>
+  <div>
+    <span style="background:#dbeafe;border:1.5px solid #0284c7;padding:1px 6px;border-radius:3px;font-size:9.5px;font-weight:600;color:#1d4ed8">FIXED</span> = Bug Fixed
+  </div>
+</div>
+
+<!-- ==================== DESIGN PATTERNS SUMMARY ==================== -->
+<div style="position:absolute;left:2060px;top:1720px;width:360px;border:2px solid #047857;border-radius:5px;padding:10px;background:#ecfdf5;font-family:Arial;font-size:9.5px">
+  <div style="font-weight:700;font-size:11px;margin-bottom:6px;color:#047857">Design Patterns Used</div>
+  <div style="line-height:1.8;color:#374151">
+    🔵 <b>State Pattern</b> → IOrderState + 6 states (Order lifecycle)<br>
+    🔴 <b>Strategy Pattern</b> → IPaymentStrategy (4 impls) + ICouponStrategy (2 impls)<br>
+    🟡 <b>Factory Pattern</b> → IOrderFactory → NormalOrder / ScheduledOrder<br>
+    🟢 <b>Repository Pattern</b> → All 7 repositories (data access layer)<br>
+    🟣 <b>Observer-like</b> → INotificationChannel → SMS / Email / Push<br>
+    🟠 <b>Facade / Orchestrator</b> → FoodApp coordinates all services
+  </div>
+</div>
+
+<!-- ==================== UPDATED FLOW ==================== -->
+<div style="position:absolute;left:1735px;top:1400px;width:310px;border:2px solid #374151;border-radius:5px;padding:10px;background:#f9fafb;font-family:Arial;font-size:9.5px">
+  <div style="font-weight:700;font-size:11px;margin-bottom:6px;text-align:center">Complete Order Flow</div>
+  <div style="line-height:2;color:#374151;font-size:9px">
+    1. User Login → <b>AuthService</b> (JWT) <span class="nb" style="font-size:6.5px">NEW</span><br>
+    2. Search Restaurants → <b>SearchService + SearchFilter</b> <span class="nb" style="font-size:6.5px">NEW</span><br>
+    3. Add to Cart → Cart.checkSameRestaurant() <span class="fb" style="font-size:6.5px">FIXED</span><br>
+    4. InventoryService.reserveStock() (with lock)<br>
+    5. IOrderFactory.createOrder(req)<br>
+    6. Order State = <b>PLACED</b><br>
+    7. [DB TRANSACTION] Order + Payment saved atomically<br>
+    8a. Payment SUCCESS → NotificationService.notify()<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Order State = <b>ACCEPTED</b><br>
+    8b. Payment FAILED → CancelledState + releaseStock() <span class="fb" style="font-size:6.5px">FIXED</span><br>
+    9. Restaurant accepts → Order State = <b>PREPARING</b><br>
+    10. Delivery assigned → Order State = <b>OUT_FOR_DELIVERY</b><br>
+    11. <b>TrackingService</b> → WebSocket live updates <span class="nb" style="font-size:6.5px">NEW</span><br>
+    12. Order State = <b>DELIVERED</b><br>
+    13. User adds Review → <b>ReviewService</b> <span class="nb" style="font-size:6.5px">NEW</span>
+  </div>
+</div>
+
+</div><!-- end canvas -->
+</div><!-- end wrap -->
+</div><!-- end scroll -->
+
+<script>
+var sc=0.4;
+function upd(){
+  var w=document.getElementById('wrap');
+  w.style.transform='scale('+sc+')';
+  document.getElementById('zl').textContent=Math.round(sc*100)+'%';
+}
+document.getElementById('zi').onclick=function(){sc=Math.min(2,+(sc+0.1).toFixed(1));upd()};
+document.getElementById('zo').onclick=function(){sc=Math.max(0.15,+(sc-0.1).toFixed(1));upd()};
+document.getElementById('zr').onclick=function(){sc=0.4;upd()};
+upd();
+</script>
+</body>
+</html>
